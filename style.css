@@ -1,0 +1,517 @@
+/* ===========================
+   PINK GRADIENT THEME — PINKY DOLL (SOFT) 
+   =========================== */
+
+:root {
+  --bg: #fff9fb;
+  --bg-soft: #fff0f6;
+  --card: #fff4f8;
+  --text: #3a1c2e;
+  --muted: #bfa1b8;
+  --acc: #ff86c6;
+  --acc2: #ffd6ea;
+  --ring: 0 0 0 2px rgba(255,134,198,.30),
+          0 0 40px rgba(255,205,230,.10) inset;
+  --radius: 20px;
+}
+
+/* ===========================
+   RESET
+   =========================== */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; }
+
+body {
+  font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Ubuntu, Cantarell, "Noto Sans", Arial;
+  color: var(--text);
+  background: radial-gradient(circle at 25% 20%, #ffd6e9 0%, #ffb0d5 25%, #ff8fc3 45%, #ffc2e0 70%, #fff0f8 100%);
+  background-size: 350% 350%;
+  background-attachment: fixed;
+  animation: dreamySky 30s ease-in-out infinite alternate;
+  line-height: 1.6;
+  letter-spacing: .3px;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* ✨ Gradasi aurora lembut yang lebih hidup */
+@keyframes dreamySky {
+  0% { background-position: 0% 0%; filter: brightness(1); }
+  50% { background-position: 100% 50%; filter: brightness(1.08); }
+  100% { background-position: 0% 100%; filter: brightness(1); }
+}
+
+/* 🌟 Sparkle lembut berlapis */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background-image:
+    radial-gradient(circle at 10% 20%, rgba(255,255,255,0.9) 1px, transparent 3px),
+    radial-gradient(circle at 25% 80%, rgba(255,255,255,0.6) 1.2px, transparent 3px),
+    radial-gradient(circle at 50% 50%, rgba(255,255,255,0.7) 1.4px, transparent 3px),
+    radial-gradient(circle at 70% 40%, rgba(255,255,255,0.5) 1.5px, transparent 4px),
+    radial-gradient(circle at 85% 75%, rgba(255,255,255,0.4) 1.3px, transparent 3px),
+    radial-gradient(circle at 60% 80%, rgba(255,255,255,0.6) 1.1px, transparent 3px);
+  background-size: 250px 250px, 400px 400px, 300px 300px, 350px 350px, 450px 450px, 500px 500px;
+  animation: sparkleDrift 45s linear infinite;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.85;
+  mix-blend-mode: lighten;
+}
+
+/* 🌙 Tambahan cahaya lembut transparan */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(circle at 50% 20%, rgba(255,230,250,0.25), transparent 60%),
+              radial-gradient(circle at 80% 80%, rgba(255,200,240,0.2), transparent 70%);
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* 🌟 Sparkle drift — perlahan dan menenangkan */
+@keyframes sparkleDrift {
+  0% { transform: translateY(0px) rotate(0deg); opacity: 1; }
+  50% { transform: translateY(-25px) rotate(1deg); opacity: 0.8; }
+  100% { transform: translateY(0px) rotate(0deg); opacity: 1; }
+}
+
+
+a { color: inherit; text-decoration: none; }
+.container { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+
+/* ===========================
+   NAVBAR / BRAND (IMPROVED)
+   =========================== */
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background: linear-gradient(90deg, rgba(255,225,240,0.95), rgba(255,245,250,0.95));
+  backdrop-filter: blur(14px) saturate(180%);
+  border-bottom: 1px solid rgba(255,170,210,0.25);
+  box-shadow: 0 6px 24px rgba(255,150,210,0.28), inset 0 -1px 0 rgba(255,255,255,0.3);
+  animation: navbarGlow 8s ease-in-out infinite alternate;
+}
+@keyframes navbarGlow {
+  0% { box-shadow: 0 6px 20px rgba(255,150,210,0.15); }
+  100% { box-shadow: 0 8px 26px rgba(255,170,220,0.35); }
+}
+.nav-inner { display: flex; align-items: center; justify-content: flex-start; padding: 16px 0; }
+.nav-inner nav { margin-left: auto; }
+.nav .container { padding-left: 0 !important; }
+
+.brand {
+  display: flex; gap: 10px; align-items: center; font-weight: 800; letter-spacing: .5px;
+}
+.brand .dot {
+  width: 12px; height: 12px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--acc), var(--acc2));
+  box-shadow: 0 0 14px rgba(255,150,210,0.8), 0 0 26px rgba(255,200,230,0.5);
+}
+.brand span {
+  font-size: 34px;
+  background: linear-gradient(135deg,var(--acc),var(--acc2));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow: 0 0 10px rgba(255,150,210,0.35);
+  transition: transform .2s ease, text-shadow .3s ease;
+}
+.brand span:hover { transform: scale(1.1); text-shadow: 0 0 20px rgba(255,170,220,0.55); }
+
+.nav a.link {
+  margin-left: 26px;
+  font-weight: 700;
+  font-size: 20px;
+  position: relative;
+  display: inline-block;
+  background: linear-gradient(135deg,var(--acc),var(--acc2));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  transition: transform .25s ease, text-shadow .25s ease;
+}
+.nav a.link:hover {
+  transform: translateY(-3px) scale(1.08);
+  text-shadow: 0 0 14px rgba(255,170,220,0.6);
+}
+.nav a.link::after {
+  content: ""; position: absolute; left: 0; bottom: -6px; width: 0; height: 2px;
+  background: linear-gradient(90deg,var(--acc),var(--acc2)); transition: width 0.3s ease;
+}
+/* Active nav link — versi tanpa efek blur */
+.nav a.link.active {
+  transform: scale(1.1);
+  font-weight: 900;
+  background: linear-gradient(135deg, #ffb6da, #ffdff2);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow: 0 0 10px rgba(255,170,210,0.45);
+  position: relative;
+}
+
+/* Kotak lembut tanpa blur di belakang link aktif */
+.nav a.link.active::before {
+  content: "";
+  position: absolute;
+  inset: -6px -12px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, rgba(255,220,240,0.85), rgba(255,180,210,0.6));
+  box-shadow: 0 0 20px rgba(255,160,200,0.3), inset 0 0 10px rgba(255,255,255,0.25);
+  z-index: -1;
+  animation: activePulse 3s ease-in-out infinite alternate;
+  /* ❌ backdrop-filter dihapus agar tidak blur */
+}
+
+/* Efek berdenyut halus */
+@keyframes activePulse {
+  0% { opacity: 0.8; transform: scale(1); }
+  100% { opacity: 1; transform: scale(1.05); }
+}
+
+/* ===========================
+   PROFILE / HEADER
+   =========================== */
+.profile { display: flex; flex-direction: column; align-items: center; padding: 50px 0 30px; text-align: center; }
+.profile img {
+  width: 200px; height: 200px; border-radius: 50%; object-fit: cover;
+  border: 3px solid rgba(255,180,210,.20); margin-bottom: 10px;
+  opacity: 0; transform: scale(0.8); animation: fadeZoomIn 1s ease forwards;
+}
+@keyframes fadeZoomIn { from { opacity: 0; transform: scale(0.8); } to { opacity: 1; transform: scale(1); } }
+.profile-name {
+  margin-top: -30px;
+  font-size: 110px; /* ✨ lebih besar dari sebelumnya */
+  font-family: 'Great Vibes', cursive;
+  font-weight: 400;
+  text-align: center;
+  letter-spacing: 1px;
+  position: relative;
+
+  /* 🌸 Warna gradasi lebih kuat agar mudah dibaca */
+  background: linear-gradient(135deg, #ff3f9f 0%, #ff7fc3 40%, #ffb8dd 70%, #fff1fa 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-size: 200% 200%;
+  animation: softGlow 8s ease-in-out infinite alternate;
+
+  /* ✨ Outline halus tanpa blur agar tetap jelas di background terang */
+  -webkit-text-stroke: 1.2px rgba(255, 255, 255, 0.9);
+}
+
+/* 🌈 Animasi lembut pada gradasi */
+@keyframes softGlow {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 100% 50%; }
+}
+
+
+/* ===========================
+   ICONS / TOOLTIP
+   =========================== */
+/* ===========================
+   ICONS / TOOLTIP (PERBAIKAN)
+   =========================== */
+.icon-section {
+  margin-top: 30px;
+  padding: 20px;
+  background: rgba(255, 255, 255, 0.65);
+  border-radius: 16px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+  max-width: 500px;
+  width: 100%;
+  text-align: center;
+}
+
+.icon-title {
+  font-size: 22px;
+  font-weight: 800;
+  font-family: 'Orbitron', sans-serif;
+  letter-spacing: 3px;
+  margin-bottom: 18px;
+  color: var(--muted);
+}
+
+.profile-icons {
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+  align-items: center;
+}
+
+/* 🔹 Tombol ikon berbentuk lingkaran sempurna tanpa garis */
+.profile-icons a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: none;
+  border: none;
+  box-shadow: none;
+  transition: transform .3s ease;
+  position: relative;
+  z-index: 1;
+}
+
+/* 🔹 Gambar di dalam ikon */
+.profile-icons a img {
+  width: 60%;
+  height: 60%;
+  object-fit: contain;
+  border-radius: 50%;
+  background: none;
+  border: none;
+  box-shadow: none;
+  display: block;
+}
+
+/* 🔹 Efek hover lembut */
+.profile-icons a:hover {
+  transform: scale(1.2);
+}
+
+/* 🔹 Tooltip */
+.profile-icons a::after {
+  content: attr(data-tooltip);
+  position: absolute;
+  bottom: 120%;
+  left: 50%;
+  transform: translateX(-50%) translateY(10px);
+  background: rgba(255, 150, 200, 0.95);
+  color: #fff;
+  padding: 6px 10px;
+  border-radius: 6px;
+  font-size: 12px;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .3s ease, transform .3s ease;
+  z-index: 10;
+}
+
+.profile-icons a:hover::after {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+@keyframes iconFadeIn{from{opacity:0;transform:translateY(20px) scale(0.9);}to{opacity:1;transform:translateY(0) scale(1);}}
+
+/* ===========================
+   CENTERED GAME CARD (PAGE GAMES)
+   =========================== */
+.games-grid {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 80vh;
+  margin-top: 0;
+}
+/* ===========================
+   GAME CARD (STYLE UPGRADE)
+   =========================== */
+/* 🌸 ELEGANT PINKY CARD */
+.game-card {
+  background: linear-gradient(145deg, rgba(255, 250, 253, 0.95), rgba(255, 225, 240, 0.95));
+  border: 1.5px solid rgba(255, 190, 225, 0.5);
+  border-radius: 26px;
+  padding: 50px 40px;
+  width: 500px;
+  max-width: 90%;
+  text-align: center;
+  box-shadow:
+    0 8px 20px rgba(255, 180, 220, 0.25),
+    inset 0 0 10px rgba(255, 255, 255, 0.2);
+  transition: all 0.4s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+/* ✨ Efek animasi lembut saat hover */
+.game-card:hover {
+  transform: translateY(-6px) scale(1.03);
+  box-shadow:
+    0 12px 30px rgba(255, 160, 210, 0.4),
+    0 0 25px rgba(255, 210, 240, 0.25);
+  border-color: rgba(255, 150, 200, 0.7);
+}
+
+/* 🌈 Efek shimmer lembut di dalam card */
+.game-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -150%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    120deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.35) 50%,
+    transparent 100%
+  );
+  animation: shimmerCard 6s ease-in-out infinite;
+}
+@keyframes shimmerCard {
+  0% { left: -150%; }
+  100% { left: 150%; }
+}
+
+/* 🩷 Judul Card */
+.game-title {
+  font-family: 'Great Vibes', cursive;
+  font-size: 50px;
+  font-weight: 400;
+  color: #ff5cae;
+  background: linear-gradient(135deg, #ff5cae 0%, #ff9fd2 50%, #ffe6f4 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  letter-spacing: 1px;
+  margin-bottom: 16px;
+}
+
+/* 💫 Nama Profil / Deskripsi di dalam card */
+.game-profile h2 {
+  font-family: 'Poppins', sans-serif;
+  font-size: 28px;
+  font-weight: 700;
+  color: #ff5fa9;
+  margin-bottom: 8px;
+}
+
+.game-profile p {
+  color: #7b4a66;
+  font-family: 'Inter', sans-serif;
+  font-size: 15px;
+  margin-bottom: 4px;
+}
+
+/* 💗 Tombol di dalam card */
+.btn {
+  display: inline-block;
+  margin-top: 18px;
+  padding: 10px 26px;
+  font-weight: 600;
+  font-size: 16px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #ff86c6, #ffcbe6);
+  color: #fff;
+  transition: all 0.3s ease;
+  text-shadow: 0 1px 2px rgba(255, 120, 180, 0.3);
+  border: none;
+}
+
+.btn:hover {
+  background: linear-gradient(135deg, #ff9ed3, #ffe0f0);
+  transform: translateY(-3px);
+  box-shadow: 0 6px 20px rgba(255, 160, 210, 0.4);
+}
+
+
+/* Avatar di tengah dengan efek lembut */
+.game-avatar {
+  width: 260px;
+  height: 260px;
+  border-radius: 22px;
+  margin: 0 auto 24px;
+  overflow: hidden;
+  background: radial-gradient(circle at center, #fff9fc, #ffeef7);
+  box-shadow: 0 4px 20px rgba(255,180,210,0.2);
+  transition: transform .4s ease, box-shadow .4s ease;
+  position: relative;
+  z-index: 1;
+}
+.game-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform .4s ease;
+}
+
+.game-avatar:hover img {
+  transform: scale(1.1);
+}
+
+/* Judul dan teks */
+.game-card h3 {
+  font-family: 'Orbitron', sans-serif;
+  font-weight: 800;
+  font-size: 22px;
+  color: #6b2e4e;
+  margin-bottom: 16px;
+  letter-spacing: 1px;
+  background: linear-gradient(90deg, #ff8cc4, #ffb8da);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.game-card h2 {
+  font-size: 26px;
+  font-weight: 900;
+  margin: 12px 0 4px;
+  color: #3a1c2e;
+}
+
+.game-card p {
+  font-size: 15px;
+  color: #6a4c5f;
+  margin: 2px 0;
+}
+
+/* Tombol lebih lembut */
+.game-card .btn {
+  margin-top: 18px;
+  background: linear-gradient(145deg, #ffb6da, #ffd2e8);
+  color: #fff;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(255,180,210,0.3);
+  transition: all 0.3s ease;
+}
+
+.game-card .btn:hover {
+  transform: translateY(-2px) scale(1.03);
+  box-shadow: 0 6px 20px rgba(255,150,200,0.4);
+}
+
+
+/* ===========================
+   BUTTONS / FOOTER / MODAL / RESPONSIVE
+   =========================== */
+.btn{display:inline-block;padding:10px 22px;border-radius:10px;font-weight:600;color:#fff;background:linear-gradient(145deg,#fff0f6,#ffe6f3);transition:all .3s ease;position:relative;overflow:hidden;}
+.btn:hover{background:linear-gradient(145deg,#fff6fb,#ffeaf6);box-shadow:0 0 12px rgba(255,170,210,0.12);transform:translateY(-2px);}
+footer{margin-top:auto;padding:20px 0;color:#9e6a86;font-size:12px;text-align:center;border-top:1px solid rgba(255,200,220,0.06);background:linear-gradient(180deg,rgba(255,240,247,0.6),rgba(255,240,247,0));width:100%;}
+.modal{display:none;position:fixed;z-index:9999;left:0;top:0;width:100%;height:100%;background:rgba(0,0,0,0.45);justify-content:center;align-items:center;opacity:0;transition:opacity .3s ease;}
+.modal.show{display:flex;opacity:1;}
+.modal-content{background:linear-gradient(135deg,#fff7fb,#ffeef6);border-radius:14px;padding:20px;width:90%;max-width:1000px;height:80%;display:flex;flex-direction:column;box-shadow:0 0 20px rgba(255,200,230,0.10);}
+.modal-content iframe{width:100%;height:100%;border:none;border-radius:8px;}
+#snow{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:9999;}
+.section-title{text-align:center;font-family:'Orbitron',sans-serif;color:var(--text);font-weight:700;letter-spacing:1px;margin:18px 0 12px;}
+@media(max-width:640px){.game-card{width:90%;padding:30px 20px;}.profile-name{font-size:40px;}.nav-inner{flex-direction:column;align-items:center;padding:10px 0;}.nav-inner nav{margin-left:0;margin-top:8px;display:flex;gap:16px;flex-wrap:wrap;justify-content:center;}.nav a.link{font-size:14px;margin-left:0;}}
+/* Hilangkan latar putih ganda di belakang avatar */
+.profile-card .game-avatar {
+  background: none;            /* ❌ Hapus background putih */
+  box-shadow: none;            /* ❌ Hapus shadow ekstra */
+  border: 3px solid rgba(255,180,210,0.25); /* ✅ Tambahkan border lembut */
+  border-radius: 20px;         /* Tetap lembut */
+  overflow: hidden;
+}
+
+/* Pastikan gambar memenuhi penuh tanpa layer di belakang */
+.profile-card .game-avatar img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.profile-card .game-avatar {
+  border: 2px solid rgba(255,150,200,0.2);
+  backdrop-filter: blur(2px);
+}

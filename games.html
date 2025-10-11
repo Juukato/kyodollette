@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Games - Cyra</title>
+
+  <!-- 🌸 CSS & Fonts -->
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700;800&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Princess+Sofia&display=swap" rel="stylesheet">
+
+  <style>
+    /* 💫 Modal Roblox */
+    #robloxModal .modal-content {
+      width: 350px;
+      height: auto;
+      text-align: center;
+      padding: 30px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+    }
+
+    /* 🌷 Container section — memberi jarak dari navbar */
+    .games-grid {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 70vh;
+      margin-top: 80px; /* 🩷 Tambah jarak dari navbar */
+    }
+
+    /* 🌸 CARD */
+    .game-card {
+      background: linear-gradient(145deg, rgba(255,250,253,0.9), rgba(255,230,245,0.9));
+      border: 1.2px solid rgba(255,190,220,0.45);
+      border-radius: 26px;
+      padding: 45px 35px; /* 💫 Sedikit lebih kecil */
+      width: 420px; /* 💗 Ukuran card diperkecil */
+      max-width: 92%;
+      text-align: center;
+      box-shadow: 0 10px 26px rgba(255,180,220,0.25),
+                  inset 0 0 12px rgba(255,255,255,0.3);
+      transition: all 0.4s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .game-card:hover {
+      transform: translateY(-5px) scale(1.03);
+      box-shadow: 0 16px 35px rgba(255,160,210,0.35);
+      border-color: rgba(255,160,210,0.6);
+    }
+
+    /* ✨ Efek shimmer lembut */
+    .game-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -150%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(
+        120deg,
+        transparent 0%,
+        rgba(255,255,255,0.25) 50%,
+        transparent 100%
+      );
+      animation: shimmerCard 6s ease-in-out infinite;
+    }
+
+    @keyframes shimmerCard {
+      0% { left: -150%; }
+      100% { left: 150%; }
+    }
+
+    /* 🎀 Judul Card */
+    .game-title {
+      font-family: 'Princess Sofia', cursive;
+      font-size: 44px; /* sedikit lebih kecil */
+      background: linear-gradient(135deg, #ff4fa6, #ff9fd2, #ffe6f4);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      letter-spacing: 1px;
+      margin-bottom: 18px;
+    }
+
+    /* 💎 Avatar */
+    .game-avatar img {
+      width: 200px; /* lebih kecil */
+      height: 200px;
+      border-radius: 18px;
+      object-fit: cover;
+      box-shadow: 0 6px 18px rgba(255,150,200,0.25);
+      margin-bottom: 25px;
+    }
+
+    /* 👑 Profil */
+    .game-profile {
+      border-radius: 20px;
+      padding: 10px 0;
+      text-align: center;
+    }
+
+    .player-name {
+      font-family: 'Princess Sofia', cursive;
+      font-size: 40px;
+      background: linear-gradient(135deg, #ff4fa6, #ffa1d2, #ffe6f4);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 12px;
+    }
+
+    /* 🌸 Display & About */
+    .label {
+      display: block;
+      font-family: 'Poppins', sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      text-transform: uppercase;
+      color: #ff7bb8;
+      letter-spacing: 1px;
+      margin-bottom: 4px;
+    }
+
+    .value {
+      font-family: 'Inter', sans-serif;
+      font-size: 16px;
+      color: #5a2f45;
+      margin-bottom: 12px;
+      line-height: 1.7;
+      background: linear-gradient(90deg, #ff63b3, #ff9fd1, #ffe0f3);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .dollhouse {
+      font-family: 'Princess Sofia', cursive;
+      font-size: 20px;
+      background: linear-gradient(135deg, #ff5cb2, #ffc4e5);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      display: inline-block;
+      margin-top: 4px;
+      animation: shimmerDoll 6s ease-in-out infinite;
+    }
+
+    @keyframes shimmerDoll {
+      0% { opacity: 0.9; }
+      50% { opacity: 1; }
+      100% { opacity: 0.9; }
+    }
+
+    /* 💗 Tombol */
+    .btn {
+      display: inline-block;
+      margin-top: 18px;
+      padding: 9px 24px;
+      font-weight: 600;
+      font-size: 15px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #ff86c6, #ffcbe6);
+      color: #fff;
+      transition: all 0.3s ease;
+      text-shadow: 0 1px 2px rgba(255,120,180,0.3);
+      border: none;
+    }
+
+    .btn:hover {
+      background: linear-gradient(135deg, #ff9ed3, #ffe0f0);
+      transform: translateY(-3px);
+      box-shadow: 0 6px 20px rgba(255,160,210,0.4);
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- =========================== NAVBAR =========================== -->
+  <header class="nav">
+    <div class="container nav-inner">
+      <div class="brand">
+        <div class="dot"></div>
+        <span>Cyra</span>
+      </div>
+      <nav>
+        <a href="index.html" class="link">Home</a>
+        <a href="games.html" class="link active">Games</a>
+        <a href="community.html" class="link">Community</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- =========================== GAME SECTION =========================== -->
+  <section class="container">
+    <div class="games-grid">
+
+      <!-- 🎮 ROBLOX CARD -->
+      <div class="game-card">
+        <h3 class="game-title">ROBLOX</h3>
+
+        <div class="game-avatar">
+          <img src="logo/juuchara.png" alt="Avatar Roblox">
+        </div>
+
+        <div class="game-profile">
+          <h2 class="player-name">Cyerarie</h2>
+
+          <div class="player-display">
+            <span class="label">Display Name</span>
+            <p class="value">💗 DollCyo 💗</p>
+          </div>
+
+          <div class="player-about">
+            <span class="label">About Me</span>
+            <p class="value">
+              ✨ A princess who loves pink things 💕 <br>
+              <span class="dollhouse">DollHouse 🌸</span>
+            </p>
+          </div>
+
+          <a href="javascript:void(0)" onclick="openModalRoblox()" class="btn">Lihat Profil Roblox</a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- =========================== MODAL ROBLOX =========================== -->
+  <div id="robloxModal" class="modal">
+    <div class="modal-content">
+      <span class="close-btn" onclick="closeModal('robloxModal')">&times;</span>
+      <a href="https://www.roblox.com/users/7912143846/profile" target="_blank" class="btn">
+        Buka Profil Roblox
+      </a>
+    </div>
+  </div>
+
+  <!-- =========================== SCRIPT =========================== -->
+  <script>
+    function openModalRoblox() {
+      const modal = document.getElementById("robloxModal");
+      modal.style.display = "flex";
+      setTimeout(()=> modal.classList.add("show"), 10);
+    }
+
+    function closeModal(id) {
+      const modal = document.getElementById(id);
+      modal.classList.remove("show");
+      setTimeout(()=> modal.style.display = "none", 300);
+    }
+
+    window.onclick = function(e) {
+      const m = document.getElementById("robloxModal");
+      if (e.target === m) closeModal("robloxModal");
+    }
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Cyra</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800;900&family=Inter:wght@400;600;900&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- =========================== NAVBAR =========================== -->
+  <header class="nav">
+    <div class="container nav-inner">
+      <div class="brand">
+        <div class="dot"></div>
+        <span>Cyra</span>
+      </div>
+      <nav>
+        <a href="index.html" class="link active">Home</a>
+        <a href="games.html" class="link">Games</a>
+        <a href="community.html" class="link">Community</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- =========================== PROFILE =========================== -->
+  <section class="profile container">
+    <img src="logo/WhatsApp Image 2025-07-19 at 21.29.09_12a075f8.jpg" alt="Profile" />
+    <h1 class="profile-name" data-text="Kyodollette" >Kyodollette</h1>
+
+    <div class="icon-section">
+      <h2 class="icon-title">My Social</h2>
+      <div class="profile-icons">
+        <a href="https://www.instagram.com/dollcy0?igsh=MXc4OTJyaDRiYmtvNQ==" target="_blank" data-tooltip="Instagrram">
+          <img src="logo/images.jpg" alt="Instagram">
+        </a>
+        <a href="https://open.spotify.com/user/31p6gvs7naqmr6jozwcgokybvyki?si=2bf2357359c84f91" target="_blank" data-tooltip="Spotify">
+          <img src="logo/spotifylogo.jpg" alt="Spotify">
+        </a>
+        <a href="https://www.tiktok.com/@kyodollette?_t=ZS-90SJBPPcSTV&_r=1" target="_blank" data-tooltip="TikTok">
+          <img src="logo/tiktok.jpg" alt="TikTok">
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================== FOOTER =========================== -->
+  
+    <!-- Efek Salju Glow -->
+  <canvas id="snow"></canvas>
+  <script>
+    const canvas = document.getElementById("snow");
+    const ctx = canvas.getContext("2d");
+    let flakes = [];
+
+    function resize() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    window.addEventListener("resize", resize);
+    resize();
+
+    function createFlakes() {
+      flakes = [];
+      for (let i = 0; i < 150; i++) {
+        flakes.push({
+          x: Math.random() * canvas.width,
+          y: Math.random() * canvas.height,
+          radius: Math.random() * 3 + 1,
+          speed: Math.random() * 1.5 + 0.5,
+          drift: Math.random() * 1 - 0.5
+        });
+      }
+    }
+
+    function drawFlakes() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ctx.fillStyle = "white";
+      ctx.shadowColor = "rgba(255,255,255,0.9)";
+      ctx.shadowBlur = 8;
+
+      for (let flake of flakes) {
+        ctx.beginPath();
+        ctx.arc(flake.x, flake.y, flake.radius, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      ctx.shadowBlur = 0;
+      updateFlakes();
+    }
+
+    function updateFlakes() {
+      for (let flake of flakes) {
+        flake.y += flake.speed;
+        flake.x += flake.drift * 0.2;
+
+        if (flake.y > canvas.height) {
+          flake.y = -flake.radius;
+          flake.x = Math.random() * canvas.width;
+        }
+      }
+    }
+
+    function snowLoop() {
+      drawFlakes();
+      requestAnimationFrame(snowLoop);
+    }
+
+    createFlakes();
+    snowLoop();
+  </script>
+
+</body>
+</html>
